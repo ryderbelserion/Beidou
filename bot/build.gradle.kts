@@ -51,7 +51,7 @@ tasks {
         )
 
         with(copySpec {
-            include("*version.json")
+            include("*version.txt")
             from("src/main/resources") {
                 expand(inputs.properties)
             }

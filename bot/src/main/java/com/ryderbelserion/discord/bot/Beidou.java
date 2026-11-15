@@ -45,7 +45,7 @@ import java.util.concurrent.TimeUnit;
 
 public class Beidou extends DiscordPlugin {
 
-    private final String version = "1.3.4";
+    private String version = "Failed to read version.txt";
 
     private final ScheduledExecutorService executorService;
     private final CommandHandler commandHandler;
@@ -254,7 +254,21 @@ public class Beidou extends DiscordPlugin {
 
         final Path directory = getDirectory();
 
-        this.fileManager.addFile(directory.resolve("config.yml"), FileType.YAML);
+        final Path version = directory.resolve("version.txt");
+
+        try {
+            Files.deleteIfExists(version);
+        } catch (final IOException exception) {
+            Logger.warn("Failed to delete {}", version);
+        }
+
+        this.fileManager.extractFile("version.txt").addFile(directory.resolve("config.yml"), FileType.YAML);
+
+        try {
+            this.version = Files.readString(version);
+        } catch (final IOException exception) {
+            this.version = "Failed to read version.txt";
+        }
 
         this.configManager = new ConfigManager(this.fileManager, directory);
         this.configManager.init();
