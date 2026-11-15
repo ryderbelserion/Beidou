@@ -8,7 +8,7 @@ plugins {
 
 rootProject.group = "com.ryderbelserion.beidou"
 rootProject.description = "a discord bot"
-rootProject.version = "1.3.4"
+rootProject.version = "1.4.0"
 
 repositories {
     maven("https://repo.crazycrew.us/releases/")
