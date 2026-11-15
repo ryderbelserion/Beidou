@@ -53,13 +53,12 @@ public class BeidouGuild {
         this.guild = guild;
     }
 
-
     private boolean isExtensionsLoaded = false;
     private CommandManager commandManager;
     private GuildConfig guildConfig;
 
     public void init(final boolean isReload) {
-        this.fileManager.extractFolder("guilds", "guilds", FileType.YAML, directory);
+        this.fileManager.extractFolder(this.guild.getId(), "guilds", FileType.YAML, this.directory.getParent());
 
         List.of(
                 "config.yml",
@@ -67,7 +66,7 @@ public class BeidouGuild {
         ).forEach(file -> {
             final List<FileAction> actions = new ArrayList<>();
 
-            final Path path = directory.resolve(file);
+            final Path path = this.directory.resolve(file);
 
             if (Files.exists(path)) {
                 actions.add(FileAction.ALREADY_EXTRACTED);
@@ -77,17 +76,17 @@ public class BeidouGuild {
                 actions.add(FileAction.RELOAD_FILE);
             }
 
-            this.fileManager.addFile(directory.resolve(file), FileType.YAML, builder -> actions.forEach(builder::addAction));
+            this.fileManager.addFile(this.directory.resolve(file), FileType.YAML, builder -> actions.forEach(builder::addAction));
         });
 
-        final Path commandFolder = directory.resolve("commands");
-        final Path embedFolder = directory.resolve("embeds");
+        final Path commandFolder = this.directory.resolve("commands");
+        final Path embedFolder = this.directory.resolve("embeds");
 
         if (!Files.exists(commandFolder) || !Files.exists(embedFolder)) {
             this.fileManager.extractFolder("defaults", FileType.YAML, directory);
         }
 
-        final Path folder = directory.resolve("defaults");
+        final Path folder = this.directory.resolve("defaults");
 
         if (!Files.exists(embedFolder)) {
             final Path target = folder.resolve("embeds");
@@ -119,7 +118,7 @@ public class BeidouGuild {
             exception.printStackTrace();
         }
 
-        this.fileManager.addFolder(directory.resolve("commands"), FileType.YAML, consumer -> {
+        this.fileManager.addFolder(this.directory.resolve("commands"), FileType.YAML, consumer -> {
             consumer.addAction(FileAction.ALREADY_EXTRACTED);
 
             if (isReload) {
@@ -127,7 +126,7 @@ public class BeidouGuild {
             }
         });
 
-        this.fileManager.addFolder(directory.resolve("embeds"), FileType.YAML, consumer -> {
+        this.fileManager.addFolder(this.directory.resolve("embeds"), FileType.YAML, consumer -> {
             consumer.addAction(FileAction.ALREADY_EXTRACTED);
 
             if (isReload) {
@@ -135,7 +134,7 @@ public class BeidouGuild {
             }
         });
 
-        final Path addons = directory.resolve("addons");
+        final Path addons = this.directory.resolve("addons");
 
         try {
             if (!Files.exists(addons)) {

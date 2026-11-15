@@ -2,7 +2,7 @@
 ## Gradle Plugins
 shadow = "9.6.1" # https://github.com/GradleUp/shadow
 
-fusion-files = "4.64.0" # https://github.com/ryderbelserion/Fusion
+fusion-files = "4.66.1" # https://github.com/ryderbelserion/Fusion
 fusion-addons = "1.6.1" # https://github.com/ryderbelserion/Fusion
 
 jopt-simple = "5.0.4" # https://github.com/jopt-simple/jopt-simple
