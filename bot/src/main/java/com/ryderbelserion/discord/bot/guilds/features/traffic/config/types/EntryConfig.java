@@ -6,7 +6,6 @@ import com.ryderbelserion.discord.bot.guilds.features.traffic.config.interfaces.
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.Role;
-import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -48,13 +47,7 @@ public class EntryConfig implements ITrafficConfig {
     }
 
     @Override
-    public void send(@NonNull final String id, @NonNull final User user, @NonNull final Guild guild) {
-        final Member member = guild.getMemberById(user.getId());
-
-        if (member == null) { // null somehow.
-            return;
-        }
-
+    public void send(@NonNull final String id, @NonNull final Member member, @NonNull final Guild guild) {
         if (this.isPending && member.isPending()) { // return if the member hasn't agreed to the rules yet.
             return;
         }
@@ -67,7 +60,7 @@ public class EntryConfig implements ITrafficConfig {
 
                 if (union == null) continue;
 
-                embed.sendEmbed(union, user);
+                embed.sendEmbed(union, member.getUser());
             }
         });
 
@@ -79,7 +72,7 @@ public class EntryConfig implements ITrafficConfig {
 
                 if (role == null) continue;
 
-                guild.addRoleToMember(user, role).queue();
+                guild.addRoleToMember(member, role).queue();
             }
         }
 

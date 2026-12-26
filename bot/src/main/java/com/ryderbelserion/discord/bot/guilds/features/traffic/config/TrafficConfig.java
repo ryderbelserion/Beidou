@@ -5,7 +5,7 @@ import com.ryderbelserion.discord.bot.guilds.features.traffic.config.interfaces.
 import com.ryderbelserion.discord.bot.guilds.features.traffic.config.types.EntryConfig;
 import com.ryderbelserion.discord.bot.guilds.features.traffic.config.types.ExitConfig;
 import net.dv8tion.jda.api.entities.Guild;
-import net.dv8tion.jda.api.entities.User;
+import net.dv8tion.jda.api.entities.Member;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
 
@@ -25,12 +25,12 @@ public class TrafficConfig {
     public void send(
             @NonNull final String id,
             @NonNull final String type,
-            @NonNull final User user,
+            @NonNull final Member member,
             @NonNull final Guild guild
     ) {
         switch (type) {
-            case "entry" -> this.entryConfig.send(id, user, guild);
-            case "exit" -> this.exitConfig.send(id, user, guild);
+            case "entry" -> this.entryConfig.send(id, member, guild);
+            case "exit" -> this.exitConfig.send(id, member, guild);
         }
     }
 }

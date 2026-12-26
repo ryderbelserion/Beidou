@@ -7,7 +7,7 @@ import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.events.guild.member.GuildMemberJoinEvent;
 import net.dv8tion.jda.api.events.guild.member.GuildMemberRemoveEvent;
-import net.dv8tion.jda.api.events.guild.member.update.GuildMemberUpdatePendingEvent;
+import net.dv8tion.jda.api.events.guild.member.GuildMemberUpdateEvent;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import org.jspecify.annotations.NullMarked;
 
@@ -29,7 +29,7 @@ public class TrafficListener extends ListenerAdapter {
         this.guildManager.getGuild(id).ifPresent(action -> {
             final TrafficConfig config = action.getConfig().getTrafficConfig();
 
-            config.send(id, "entry", event.getUser(), guild);
+            config.send(id, "entry", event.getMember(), guild);
         });
     }
 
@@ -42,12 +42,18 @@ public class TrafficListener extends ListenerAdapter {
         this.guildManager.getGuild(id).ifPresent(action -> {
             final TrafficConfig config = action.getConfig().getTrafficConfig();
 
-            config.send(id, "exit", event.getUser(), guild);
+            final Member member = event.getMember();
+
+            if (member == null) {
+                return;
+            }
+
+            config.send(id, "exit", member, guild);
         });
     }
 
     @Override
-    public void onGuildMemberUpdatePending(GuildMemberUpdatePendingEvent event) {
+    public void onGuildMemberUpdate(GuildMemberUpdateEvent event) {
         final Member member = event.getMember();
 
         if (!member.isPending()) {
@@ -57,7 +63,7 @@ public class TrafficListener extends ListenerAdapter {
             this.guildManager.getGuild(id).ifPresent(action -> {
                 final TrafficConfig config = action.getConfig().getTrafficConfig();
 
-                config.send(id, "entry", event.getUser(), guild);
+                config.send(id, "entry", member, guild);
             });
         }
     }

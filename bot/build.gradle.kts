@@ -8,18 +8,18 @@ plugins {
 
 rootProject.group = "com.ryderbelserion.beidou"
 rootProject.description = "a discord bot"
-rootProject.version = "1.4.1"
+rootProject.version = "1.4.2"
 
 repositories {
-    maven("https://repo.crazycrew.us/releases/")
-
     mavenCentral()
+
+    maven("https://repo.crazycrew.us/releases/")
 }
 
 dependencies {
+    implementation(libs.bundles.tinylog)
     implementation(libs.bundles.discord)
     implementation(libs.bundles.fusion)
-
     implementation(libs.postgres)
     //implementation(libs.sqlite) only needed for people who want to run sqlite
     implementation(libs.hikari)

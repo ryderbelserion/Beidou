@@ -4,7 +4,7 @@ import com.ryderbelserion.discord.api.utils.ConfigUtils;
 import com.ryderbelserion.discord.bot.api.managers.EmbedManager;
 import com.ryderbelserion.discord.bot.guilds.features.traffic.config.interfaces.ITrafficConfig;
 import net.dv8tion.jda.api.entities.Guild;
-import net.dv8tion.jda.api.entities.User;
+import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
@@ -28,7 +28,7 @@ public class ExitConfig implements ITrafficConfig {
     }
 
     @Override
-    public void send(@NonNull final String id, @NonNull final User user, @NonNull final Guild guild) {
+    public void send(@NonNull final String id, @NonNull final Member member, @NonNull final Guild guild) {
         this.embedManager.getEmbed(id, this.embed).ifPresent(embed -> {
             for (final String channel : this.channels) {
                 if (channel.isBlank()) continue;
@@ -37,7 +37,7 @@ public class ExitConfig implements ITrafficConfig {
 
                 if (union == null) continue;
 
-                embed.sendEmbed(union, user);
+                embed.sendEmbed(union, member.getUser());
             }
         });
     }

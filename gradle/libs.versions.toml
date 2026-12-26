@@ -9,11 +9,11 @@ jopt-simple = "5.0.4" # https://github.com/jopt-simple/jopt-simple
 
 tinylog = "2.8.1" # https://tinylog.org/getting-started/
 
-postgres = "42.7.14"
+postgres = "42.7.15"
 hikari = "7.1.0" # https://github.com/brettwooldridge/HikariCP
 sqlite = "3.54.1.0"
 
-jda = "6.7.0" # https://github.com/discord-jda/JDA
+jda = "6.8.0" # https://github.com/discord-jda/JDA
 
 [plugins]
 # https://github.com/GradleUp/shadow
