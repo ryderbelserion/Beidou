@@ -176,14 +176,14 @@ public class BeidouGuild {
             if (this.isExtensionsLoaded) {
                 this.extensionManager.reload();
 
-                this.logger.warn("Successfully reloaded {} guild addons.", this.extensionManager.getLoadedExtensionCount());
+                this.logger.warn("Successfully reloaded {0} guild addons.", this.extensionManager.getLoadedExtensionCount());
 
                 return;
             }
 
             this.extensionManager.init(1);
 
-            this.logger.warn("Successfully loaded {} guild addons.", this.extensionManager.getLoadedExtensionCount());
+            this.logger.warn("Successfully loaded {0} guild addons.", this.extensionManager.getLoadedExtensionCount());
 
             this.isExtensionsLoaded = true;
         }

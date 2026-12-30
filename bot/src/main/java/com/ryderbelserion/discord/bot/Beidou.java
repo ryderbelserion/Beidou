@@ -97,7 +97,7 @@ public class Beidou extends DiscordPlugin {
         this.logger = this.scribe.get();
 
         this.extensionManager = new ExtensionManager(getDirectory().resolve("addons"), "beidou", "Addon thread");
-        this.commandHandler = new CommandHandler();
+        this.commandHandler = new CommandHandler(this.logger);
         this.embedManager = new EmbedManager();
 
         this.executorService = Executors.newSingleThreadScheduledExecutor();

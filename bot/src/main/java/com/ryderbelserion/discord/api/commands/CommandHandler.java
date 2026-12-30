@@ -1,6 +1,7 @@
 package com.ryderbelserion.discord.api.commands;
 
 import com.ryderbelserion.discord.api.commands.interfaces.CommandFlow;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.interactions.commands.build.CommandData;
@@ -13,6 +14,12 @@ import java.util.stream.Collectors;
 public class CommandHandler implements CommandFlow {
 
     private final Map<String, CommandEngine> commands = new HashMap<>();
+
+    private final ScribeLogger logger;
+
+    public CommandHandler(@NonNull final ScribeLogger logger) {
+        this.logger = logger;
+    }
 
     private JDA jda;
 
@@ -47,10 +54,10 @@ public class CommandHandler implements CommandFlow {
 
     @Override
     public void purgeGuildCommands(@NonNull final Guild guild) {
-        //guild.updateCommands().queue(
-        //        _ -> {},
-        //        error -> Logger.warn("Failed to purge commands: {}. This can be ignored in most cases.", error.getMessage())
-        //);
+        guild.updateCommands().queue(
+                _ -> {},
+                error -> this.logger.warn("Failed to purge commands: {0}. This can be ignored in most cases.", error.getMessage())
+        );
     }
 
     @Override

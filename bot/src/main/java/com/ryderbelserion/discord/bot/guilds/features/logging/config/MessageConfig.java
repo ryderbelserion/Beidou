@@ -69,7 +69,7 @@ public class MessageConfig {
         final String user_id = user.getId();
 
         if (this.ignoredUsers.contains(user_id)) {
-            this.logger.warn("The user {} bypasses message editing/deletion, because they have are set to be ignored.", user_id);
+            this.logger.warn("The user {0} bypasses message editing/deletion, because they have are set to be ignored.", user_id);
 
             return;
         }
@@ -97,7 +97,7 @@ public class MessageConfig {
         }
 
         if (hasRole) { // has ignored role, do not log/edit
-            this.logger.warn("The user {} bypasses message editing/deletion, because they have a role that is ignored", user_id);
+            this.logger.warn("The user {0} bypasses message editing/deletion, because they have a role that is ignored", user_id);
 
             return;
         }
@@ -119,7 +119,7 @@ public class MessageConfig {
                         continue;
                     }
 
-                    this.logger.warn("The channel id {} when logging deleted messages for multiple channels does not belong to an existing channel!", id);
+                    this.logger.warn("The channel id {0} when logging deleted messages for multiple channels does not belong to an existing channel!", id);
                 }
 
                 if (hasLogged) return;
@@ -133,7 +133,7 @@ public class MessageConfig {
                         return;
                     }
 
-                    this.logger.warn("The channel id {} when logging deleted messages does not belong to an existing channel!", this.defaultChannel);
+                    this.logger.warn("The channel id {0} when logging deleted messages does not belong to an existing channel!", this.defaultChannel);
                 }
             }
 
@@ -153,7 +153,7 @@ public class MessageConfig {
                         continue;
                     }
 
-                    this.logger.warn("The channel id {} when logging edited messages for multiple channels does not belong to an existing channel!", id);
+                    this.logger.warn("The channel id {0} when logging edited messages for multiple channels does not belong to an existing channel!", id);
                 }
 
                 if (hasLogged) return;
@@ -167,7 +167,7 @@ public class MessageConfig {
                         return;
                     }
 
-                    this.logger.warn("The channel id {} when logging edited messages does not belong to an existing channel!", this.defaultChannel);
+                    this.logger.warn("The channel id {0} when logging edited messages does not belong to an existing channel!", this.defaultChannel);
                 }
             }
         }
