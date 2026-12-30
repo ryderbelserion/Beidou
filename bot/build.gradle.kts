@@ -10,7 +10,10 @@ rootProject.version = "1.5.0"
 
 dependencies {
     implementation(libs.bundles.database)
-    implementation(libs.bundles.discord)
+    implementation(libs.bundles.discord) {
+        exclude(module = "opus-java")
+        exclude(module = "tink")
+    }
 
     api(libs.fusion.files)
     api(libs.tinker)
