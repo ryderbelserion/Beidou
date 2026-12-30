@@ -17,7 +17,7 @@ dependencies {
 }
 
 application {
-    mainClass.set("com.ryderbelserion.discord.Main")
+    mainClass.set("Main")
 }
 
 tasks {
@@ -37,7 +37,7 @@ tasks {
     shadowJar {
         manifest {
             attributes(
-                "Main-Class" to "com.ryderbelserion.discord.Main",
+                "Main-Class" to "Main",
                 "Enable-Native-Access" to "ALL-UNNAMED",
                 "Implementation-Version" to project.version
             )

@@ -93,7 +93,7 @@ public class Beidou extends DiscordPlugin {
             envOption.getValue(option).ifPresentOrElse(env -> environment = env, () -> environment = Environment.RELEASE);
         }));
 
-        this.scribe = new Scribe("beidou", "Bot thread", getDirectory());
+        this.scribe = new Scribe("beidou", "Bot thread", getDirectory().resolve("logs").resolve("latest.log"));
         this.logger = this.scribe.get();
 
         this.extensionManager = new ExtensionManager(getDirectory().resolve("addons"), "beidou", "Addon thread");
