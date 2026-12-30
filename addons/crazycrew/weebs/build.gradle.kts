@@ -1,34 +1,16 @@
 plugins {
-    `java-library`
+    `java-plugin`
 }
 
 project.group = "com.badbones69.weebs"
 project.version = "1.0.0"
 
-repositories {
-    maven("https://repo.crazycrew.us/snapshots/")
-    maven("https://repo.crazycrew.us/releases/")
-
-    mavenCentral()
-}
-
 dependencies {
-    compileOnly(project(":beidou-bot"))
-
-    compileOnly(libs.bundles.discord)
-    compileOnly(libs.bundles.fusion)
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(25))
-        vendor.set(JvmVendorSpec.AMAZON)
-    }
+    compileOnlyApi(project(":beidou-bot"))
 }
 
 tasks {
-    compileJava {
-        options.encoding = Charsets.UTF_8.name()
-        options.release.set(25)
+    shadowJar {
+        destinationDirectory.set(rootDir.resolve("beidou").resolve("addons"))
     }
 }

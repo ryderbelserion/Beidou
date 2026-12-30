@@ -1,34 +1,19 @@
 plugins {
-    alias(libs.plugins.shadow)
-
-    `java-library`
+    `java-plugin`
 
     application
 }
 
 rootProject.group = "com.ryderbelserion.beidou"
 rootProject.description = "a discord bot"
-rootProject.version = "1.4.2"
-
-repositories {
-    mavenCentral()
-
-    maven("https://repo.crazycrew.us/releases/")
-}
+rootProject.version = "1.5.0"
 
 dependencies {
-    implementation(libs.bundles.tinylog)
+    implementation(libs.bundles.database)
     implementation(libs.bundles.discord)
-    implementation(libs.bundles.fusion)
-    implementation(libs.postgres)
-    //implementation(libs.sqlite) only needed for people who want to run sqlite
-    implementation(libs.hikari)
-}
 
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(25))
-    }
+    api(libs.fusion.files)
+    api(libs.tinker)
 }
 
 application {
@@ -36,16 +21,7 @@ application {
 }
 
 tasks {
-    compileJava {
-        options.encoding = Charsets.UTF_8.name()
-        options.release.set(25)
-    }
-
     processResources {
-        filteringCharset = Charsets.UTF_8.name()
-
-        duplicatesStrategy = DuplicatesStrategy.INCLUDE
-
         inputs.properties(
             "version" to rootProject.version,
         )
@@ -59,8 +35,6 @@ tasks {
     }
 
     shadowJar {
-        duplicatesStrategy = DuplicatesStrategy.INCLUDE
-
         manifest {
             attributes(
                 "Main-Class" to "com.ryderbelserion.discord.Main",

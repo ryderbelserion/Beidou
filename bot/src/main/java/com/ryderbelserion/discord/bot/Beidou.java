@@ -23,10 +23,12 @@ import com.ryderbelserion.discord.bot.guilds.features.logging.listeners.GuildMes
 import com.ryderbelserion.discord.bot.guilds.features.traffic.TrafficListener;
 import com.ryderbelserion.discord.bot.guilds.listeners.GuildSlashListener;
 import com.ryderbelserion.discord.bot.guilds.features.threads.ThreadListener;
-import com.ryderbelserion.fusion.addons.ExtensionManager;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.impl.FusionConfig;
 import com.ryderbelserion.fusion.impl.keys.RootKeys;
+import com.ryderbelserion.scribe.Scribe;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
+import com.ryderbelserion.tinker.addons.ExtensionManager;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.Activity;
 import net.dv8tion.jda.api.entities.Guild;
@@ -34,7 +36,6 @@ import net.dv8tion.jda.api.entities.SelfUser;
 import net.dv8tion.jda.api.requests.GatewayIntent;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
 import org.jspecify.annotations.NonNull;
-import org.tinylog.Logger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -53,6 +54,9 @@ public class Beidou extends DiscordPlugin {
     private final FusionConfig fusionConfig;
 
     private final ExtensionManager extensionManager;
+    private final ScribeLogger logger;
+    private final Scribe scribe;
+
     private Environment environment;
 
     public Beidou(@NonNull final String token, @NonNull final OptionsManager manager) {
@@ -89,7 +93,10 @@ public class Beidou extends DiscordPlugin {
             envOption.getValue(option).ifPresentOrElse(env -> environment = env, () -> environment = Environment.RELEASE);
         }));
 
-        this.extensionManager = new ExtensionManager(getDirectory().resolve("addons"));
+        this.scribe = new Scribe("beidou", "Bot thread", getDirectory());
+        this.logger = this.scribe.get();
+
+        this.extensionManager = new ExtensionManager(getDirectory().resolve("addons"), "beidou", "Addon thread");
         this.commandHandler = new CommandHandler();
         this.embedManager = new EmbedManager();
 
@@ -123,7 +130,7 @@ public class Beidou extends DiscordPlugin {
             if (!Files.exists(directory)) {
                 Files.createDirectory(directory);
 
-                Logger.info("The guild folder for {} ({}) was created.", guildName, guildId);
+                this.scribe.get().warn("The guild folder for {0} ({1}) was created.", guildName, guildId);
             }
         } catch (final IOException exception) {
             exception.printStackTrace();
@@ -158,7 +165,7 @@ public class Beidou extends DiscordPlugin {
 
                     jda.getPresence().setPresence(customStatus, false);
                 } catch (final Exception exception) {
-                    Logger.warn("Failed to complete execution for updating status!", exception);
+                    this.logger.warn("Failed to complete execution for updating status!", exception);
                 }
             }, 0, 1, TimeUnit.MINUTES);
         }
@@ -201,9 +208,9 @@ public class Beidou extends DiscordPlugin {
 
         this.extensionManager.init(getRecursionDepth());
 
-        Logger.warn("Successfully loaded {} global addons.", this.extensionManager.getLoadedExtensionCount());
+        this.logger.warn("Successfully loaded {0} global addons.", this.extensionManager.getLoadedExtensionCount());
 
-        Logger.info("{} is ready!", jda.getSelfUser().getName());
+        this.logger.info("{0} is ready!", jda.getSelfUser().getName());
     }
 
     @Override
@@ -237,13 +244,7 @@ public class Beidou extends DiscordPlugin {
 
     @Override
     public void onStop(@NonNull final JDA jda) {
-        Logger.info("{} is offline!", jda.getSelfUser().getName());
-
-        //final Path directory = getDirectory();
-
-        //final Path folder = directory.resolve("logs");
-
-        //this.fileManager.compressFile(folder.resolve("latest.log"), folder);
+        this.logger.info("{0} is offline!", jda.getSelfUser().getName());
     }
 
     @Override
@@ -259,7 +260,7 @@ public class Beidou extends DiscordPlugin {
         try {
             Files.deleteIfExists(version);
         } catch (final IOException exception) {
-            Logger.warn("Failed to delete {}", version);
+            this.logger.warn("Failed to delete {0}", version);
         }
 
         this.fileManager.extractFile("version.txt").addFile(directory.resolve("config.yml"), FileType.YAML);
@@ -280,7 +281,7 @@ public class Beidou extends DiscordPlugin {
         try {
             this.holder = this.storageManager.init();
         } catch (final Exception exception) {
-            Logger.error("Failed to initialize storage impl (Reason: {})", exception.getMessage());
+            this.logger.error("Failed to initialize storage impl (Reason: {0})", exception.getMessage());
 
             System.exit(1);
         }
@@ -293,9 +294,9 @@ public class Beidou extends DiscordPlugin {
     public void leaveGuild(@NonNull final Guild guild, final String guildId, final String username, final String userId) {
         final String guildName = guild.getName();
 
-        Logger.info("{} ({}) tried adding me to {} ({}) while they are not whitelisted.", username, userId, guildName, guildId);
+        this.logger.info("{0} ({1}) tried adding me to {2} ({3}) while they are not whitelisted.", username, userId, guildName, guildId);
 
-        guild.leave().queue(_ -> Logger.info("Successfully left the server {} ({}) owned by {} ({}) due to not being whitelisted", guildName, guildId, username, userId));
+        guild.leave().queue(_ -> this.logger.info("Successfully left the server {0} ({1}) owned by {2} ({3}) due to not being whitelisted", guildName, guildId, username, userId));
     }
 
     public String getIconUrl(@NonNull final SelfUser user) {
@@ -336,6 +337,10 @@ public class Beidou extends DiscordPlugin {
 
     public @NonNull final Environment getEnvironment() {
         return environment;
+    }
+
+    public @NonNull final ScribeLogger getLogger() {
+        return this.logger;
     }
 
     public @NonNull final String getVersion() {

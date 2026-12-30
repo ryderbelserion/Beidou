@@ -7,15 +7,14 @@ import com.ryderbelserion.discord.bot.api.managers.EmbedManager;
 import com.ryderbelserion.discord.bot.configs.ConfigManager;
 import com.ryderbelserion.discord.bot.guilds.GuildConfig;
 import com.ryderbelserion.discord.bot.guilds.commands.RefreshCommand;
-import com.ryderbelserion.fusion.addons.ExtensionManager;
 import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
+import com.ryderbelserion.tinker.addons.ExtensionManager;
 import net.dv8tion.jda.api.entities.Guild;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
-import org.tinylog.Logger;
-import org.tinylog.TaggedLogger;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,13 +33,13 @@ public class BeidouGuild {
     private final EmbedManager embedManager;
     private final FileManager fileManager;
     private final CommandHandler handler;
-    private final TaggedLogger logger;
+    private final ScribeLogger logger;
     private final Guild guild;
 
     public BeidouGuild(@NonNull final Beidou instance, @NonNull final Path directory, @NonNull final Guild guild) {
         this.directory = directory;
 
-        this.extensionManager = new ExtensionManager(this.directory.resolve("addons"));
+        this.extensionManager = new ExtensionManager(this.directory.resolve("addons"), guild.getName(), "Guild thread");
 
         this.id = guild.getId();
 
@@ -48,7 +47,7 @@ public class BeidouGuild {
         this.embedManager = instance.getEmbedManager();
         this.fileManager = new FileManager(directory);
         this.handler = instance.getCommandHandler();
-        this.logger = Logger.tag("guild");
+        this.logger = this.extensionManager.getScribe().get();
 
         this.guild = guild;
     }

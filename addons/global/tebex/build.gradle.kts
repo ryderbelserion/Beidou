@@ -1,35 +1,18 @@
 plugins {
-    `java-library`
+    `java-plugin`
 }
 
 project.group = "com.ryderbelserion.tebex"
 project.version = "1.0.0"
 
-repositories {
-    maven("https://repo.crazycrew.us/snapshots/")
-    maven("https://repo.crazycrew.us/releases/")
-
-    mavenCentral()
-}
-
 dependencies {
-    compileOnly(project(":beidou-bot"))
-    compileOnly(libs.bundles.discord)
-    compileOnly(libs.bundles.fusion)
+    compileOnlyApi(project(":beidou-bot"))
 
     implementation("io.tebex:tbx:1.0.1")
 }
 
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(25))
-        vendor.set(JvmVendorSpec.AMAZON)
-    }
-}
-
 tasks {
-    compileJava {
-        options.encoding = Charsets.UTF_8.name()
-        options.release.set(25)
+    shadowJar {
+        destinationDirectory.set(rootDir.resolve("beidou").resolve("addons"))
     }
 }

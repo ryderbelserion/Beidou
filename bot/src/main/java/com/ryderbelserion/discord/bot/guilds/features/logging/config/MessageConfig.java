@@ -3,6 +3,7 @@ package com.ryderbelserion.discord.bot.guilds.features.logging.config;
 import com.ryderbelserion.discord.api.embeds.Embed;
 import com.ryderbelserion.discord.api.utils.ConfigUtils;
 import com.ryderbelserion.discord.bot.api.managers.EmbedManager;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.Role;
@@ -11,7 +12,6 @@ import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import net.dv8tion.jda.api.entities.channel.unions.MessageChannelUnion;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
-import org.tinylog.TaggedLogger;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,9 +32,9 @@ public class MessageConfig {
     private final boolean isLogging;
 
     private final EmbedManager embedManager;
-    private final TaggedLogger logger;
+    private final ScribeLogger logger;
 
-    public MessageConfig(@NonNull final CommentedConfigurationNode config, @NonNull final EmbedManager embedManager, @NonNull final TaggedLogger logger) {
+    public MessageConfig(@NonNull final CommentedConfigurationNode config, @NonNull final EmbedManager embedManager, @NonNull final ScribeLogger logger) {
         this.defaultChannel = config.node("default").getString("");
 
         this.channels.put("delete", ConfigUtils.getStringList(config.node("types", "deletion")));

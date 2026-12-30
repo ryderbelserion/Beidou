@@ -2,16 +2,16 @@
 ## Gradle Plugins
 shadow = "9.6.1" # https://github.com/GradleUp/shadow
 
-fusion-files = "4.66.1" # https://github.com/ryderbelserion/Fusion
-fusion-addons = "1.6.1" # https://github.com/ryderbelserion/Fusion
+tinker = "2.1.0" # https://github.com/ryderbelserion/Tinker
+
+fusion-files = "4.79.0" # https://github.com/ryderbelserion/Fusion
 
 jopt-simple = "5.0.4" # https://github.com/jopt-simple/jopt-simple
 
-tinylog = "2.8.1" # https://tinylog.org/getting-started/
-
+# https://github.com/brettwooldridge/HikariCP/
 postgres = "42.7.15"
-hikari = "7.1.0" # https://github.com/brettwooldridge/HikariCP
 sqlite = "3.54.1.0"
+hikari = "7.1.0"
 
 jda = "6.8.0" # https://github.com/discord-jda/JDA
 
@@ -20,25 +20,25 @@ jda = "6.8.0" # https://github.com/discord-jda/JDA
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 
 [libraries]
+# https://github.com/GradleUp/shadow
+shadow = { module = "com.gradleup.shadow:shadow-gradle-plugin", version.ref = "shadow" }
+
+# https://github.com/ryderbelserion/Tinker
+tinker = { module = "com.ryderbelserion.tinker:tinker", version.ref = "tinker" }
+
 # https://github.com/ryderbelserion/Fusion
-fusion-addons = { module = "com.ryderbelserion.fusion:fusion-addons", version.ref = "fusion-addons" }
 fusion-files = { module = "com.ryderbelserion.fusion:fusion-files", version.ref = "fusion-files" }
 
 # https://github.com/jopt-simple/jopt-simple
 jopt = { module = "net.sf.jopt-simple:jopt-simple", version.ref = "jopt-simple" }
 
 # https://github.com/brettwooldridge/HikariCP
+postgres = { module = "org.postgresql:postgresql", version.ref = "postgres" }
+sqlite = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite" }
 hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
 
 # https://github.com/discord-jda/JDA
 jda = { module = "net.dv8tion:JDA", version.ref = "jda" }
-
-tinylog-log4j = { module = "org.tinylog:slf4j-tinylog", version.ref = "tinylog" }
-tinylog-impl = { module = "org.tinylog:tinylog-impl", version.ref = "tinylog" }
-tinylog-api = { module = "org.tinylog:tinylog-api", version.ref = "tinylog" }
-
-postgres = { module = "org.postgresql:postgresql", version.ref = "postgres" }
-sqlite = { module = "org.xerial:sqlite-jdbc", version.ref = "sqlite" }
 
 [bundles]
 discord = [
@@ -46,13 +46,16 @@ discord = [
     "jda"
 ]
 
+database = [
+    "postgres",
+    #"sqlite",
+    "hikari"
+]
+
 fusion = [
-    "fusion-addons",
     "fusion-files"
 ]
 
-tinylog = [
-    "tinylog-log4j",
-    "tinylog-impl",
-    "tinylog-api"
+build = [
+    "shadow"
 ]

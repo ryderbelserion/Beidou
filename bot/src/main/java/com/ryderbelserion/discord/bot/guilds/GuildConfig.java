@@ -4,9 +4,9 @@ import com.ryderbelserion.discord.bot.api.managers.EmbedManager;
 import com.ryderbelserion.discord.bot.guilds.features.logging.config.MessageConfig;
 import com.ryderbelserion.discord.bot.guilds.features.threads.config.ThreadConfig;
 import com.ryderbelserion.discord.bot.guilds.features.traffic.config.TrafficConfig;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.configurate.CommentedConfigurationNode;
-import org.tinylog.TaggedLogger;
 
 public class GuildConfig {
 
@@ -20,7 +20,7 @@ public class GuildConfig {
             @NonNull final CommentedConfigurationNode config,
             @NonNull final CommentedConfigurationNode traffic,
             @NonNull final EmbedManager embedManager,
-            @NonNull final TaggedLogger logger
+            @NonNull final ScribeLogger logger
     ) {
         this.messageConfig = new MessageConfig(config.node("settings", "channels", "track-messages"), embedManager, logger);
 

@@ -1,13 +1,14 @@
 package com.ryderbelserion.discord.bot.storage.impl.hikari;
 
 import com.ryderbelserion.discord.bot.storage.StorageCredentials;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
 public final class PostgresFactory extends HikariFactory {
 
-    public PostgresFactory(final StorageCredentials credentials) {
-        super(credentials, "PostgresSQL");
+    public PostgresFactory(final StorageCredentials credentials, final ScribeLogger logger) {
+        super(credentials, "PostgresSQL", logger);
     }
 
     @Override

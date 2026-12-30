@@ -9,7 +9,6 @@ import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.requests.GatewayIntent;
 import net.dv8tion.jda.api.utils.cache.CacheFlag;
 import org.jspecify.annotations.NonNull;
-import org.tinylog.Logger;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -148,7 +147,7 @@ public abstract class DiscordPlugin {
 
         this.fileManager = new FileManager(directory);
 
-        Logger.info("All ready to go!");
+        //Logger.info("All ready to go!");
 
         this.isActive = true;
     }

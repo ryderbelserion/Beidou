@@ -1,10 +1,9 @@
 package com.ryderbelserion.discord.bot.storage.impl.file;
 
 import com.ryderbelserion.discord.bot.storage.impl.ConnectionFactory;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import com.zaxxer.hikari.HikariDataSource;
 import org.jetbrains.annotations.Nullable;
-import org.tinylog.Logger;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -14,9 +13,11 @@ import java.util.concurrent.CompletableFuture;
 
 public abstract class FlatFactory extends ConnectionFactory {
 
+    protected final ScribeLogger logger;
     protected final String impl;
 
-    public FlatFactory(final String impl) {
+    public FlatFactory(final String impl, final ScribeLogger logger) {
+        this.logger = logger;
         this.impl = impl;
     }
 
@@ -70,12 +71,12 @@ public abstract class FlatFactory extends ConnectionFactory {
 
                     statement.executeBatch();
                 } catch (final SQLException exception) {
-                    Logger.error("Failed to initialize database! (Reason: {})", exception.getMessage());
+                    this.logger.error("Failed to initialize database! (Reason: {0})", exception.getMessage());
 
                     System.exit(1);
                 }
             } catch (final SQLException exception) {
-                Logger.error("Failed to fetch connection from pool! (Reason: {})", exception.getMessage());
+                this.logger.error("Failed to fetch connection from pool! (Reason: {0})", exception.getMessage());
 
                 System.exit(1);
             }

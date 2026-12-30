@@ -1,7 +1,7 @@
 package com.ryderbelserion.tebex;
 
-import com.ryderbelserion.fusion.addons.api.Extension;
 import com.ryderbelserion.tebex.config.ConfigManager;
+import com.ryderbelserion.tinker.addons.api.Extension;
 
 public class TebexAddon extends Extension {
 
@@ -9,8 +9,6 @@ public class TebexAddon extends Extension {
 
     @Override
     public void onEnable() {
-        getLogger().warn("Guten Tag!");
-
         this.configManager = new ConfigManager(getDataDirectory());
         this.configManager.init();
     }

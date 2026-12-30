@@ -2,6 +2,7 @@ package com.ryderbelserion.discord.bot.storage.impl.hikari;
 
 import com.ryderbelserion.discord.bot.storage.StorageCredentials;
 import com.ryderbelserion.discord.bot.storage.impl.file.FlatFactory;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.jspecify.annotations.NonNull;
@@ -14,8 +15,8 @@ public abstract class HikariFactory extends FlatFactory {
 
     private final StorageCredentials credentials;
 
-    public HikariFactory(final StorageCredentials credentials, final String impl) {
-        super(impl);
+    public HikariFactory(final StorageCredentials credentials, final String impl, final ScribeLogger logger) {
+        super(impl, logger);
         
         this.credentials = credentials;
     }

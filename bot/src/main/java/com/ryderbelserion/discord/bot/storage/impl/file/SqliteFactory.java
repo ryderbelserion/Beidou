@@ -1,5 +1,6 @@
 package com.ryderbelserion.discord.bot.storage.impl.file;
 
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.jspecify.annotations.NonNull;
@@ -15,8 +16,8 @@ public class SqliteFactory extends FlatFactory {
     
     private final Path path;
 
-    public SqliteFactory(@NonNull final Path path) {
-        super("SQLite");
+    public SqliteFactory(@NonNull final Path path, @NonNull final ScribeLogger logger) {
+        super("SQLite", logger);
         
         this.path = path;
     }

@@ -6,6 +6,7 @@ import com.ryderbelserion.discord.bot.configs.types.StorageConfig;
 import com.ryderbelserion.discord.bot.storage.impl.file.SqliteFactory;
 import com.ryderbelserion.discord.bot.storage.impl.hikari.PostgresFactory;
 import com.ryderbelserion.discord.bot.storage.holder.StorageHolder;
+import com.ryderbelserion.scribe.objects.ScribeLogger;
 import org.jspecify.annotations.NullMarked;
 import java.nio.file.Path;
 
@@ -13,10 +14,12 @@ import java.nio.file.Path;
 public class StorageManager {
 
     private final ConfigManager configManager;
+    private final ScribeLogger logger;
     private final Path path;
 
     public StorageManager(final Beidou instance) {
         this.configManager = instance.getConfigManager();
+        this.logger = instance.getLogger();
         this.path = instance.getDirectory();
     }
 
@@ -31,8 +34,8 @@ public class StorageManager {
         // table #2 with the guild id which contains user data
 
         return switch (type.toLowerCase()) {
-            case "postgres" -> new StorageHolder(new PostgresFactory(credentials)).initialize();
-            case "sqlite" -> new StorageHolder(new SqliteFactory(this.path.resolve("beidou.db"))).initialize();
+            case "postgres" -> new StorageHolder(new PostgresFactory(credentials, this.logger)).initialize();
+            case "sqlite" -> new StorageHolder(new SqliteFactory(this.path.resolve("beidou.db"), this.logger)).initialize();
             default -> throw new IllegalStateException("Unknown Database Type: %s".formatted(type));
         };
     }

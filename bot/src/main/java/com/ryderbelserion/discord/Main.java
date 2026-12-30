@@ -3,7 +3,6 @@ package com.ryderbelserion.discord;
 import com.ryderbelserion.discord.api.options.types.TokenOption;
 import com.ryderbelserion.discord.bot.Beidou;
 import com.ryderbelserion.discord.api.options.OptionsManager;
-import org.tinylog.Logger;
 
 public class Main {
 
@@ -16,7 +15,9 @@ public class Main {
             manager.getOption().ifPresent(option -> {
                 final TokenOption tokenOption = (TokenOption) action;
 
-                tokenOption.getValue(option).ifPresentOrElse(token -> new Beidou(token, manager).init(), () -> Logger.error("Failed to start Discord Bot, Token not found!"));
+                tokenOption.getValue(option).ifPresentOrElse(token -> new Beidou(token, manager).init(), () -> {
+                    throw new RuntimeException("Failed to start Discord Bot, Token not found!");
+                });
             });
         });
     }
