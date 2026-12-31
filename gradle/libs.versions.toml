@@ -2,7 +2,7 @@
 ## Gradle Plugins
 shadow = "9.6.1" # https://github.com/GradleUp/shadow
 
-tinker = "2.2.0" # https://github.com/ryderbelserion/Tinker
+tinker = "2.3.0" # https://github.com/ryderbelserion/Tinker
 
 fusion-files = "4.79.0" # https://github.com/ryderbelserion/Fusion
 

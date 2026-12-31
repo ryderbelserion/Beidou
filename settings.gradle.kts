@@ -12,14 +12,6 @@ rootProject.name = "Beidou"
 
 includeProject("bot")
 
-listOf(
-    "addons/crazycrew/weebs" to "weebs",
-
-    "addons/global/tebex" to "tebex"
-).forEach {
-    includeProject(it.first, it.second)
-}
-
 fun includeProject(name: String) {
     includeProject(name) {
         this.name = "${rootProject.name.lowercase()}-$name"

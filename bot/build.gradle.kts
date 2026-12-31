@@ -9,6 +9,7 @@ rootProject.description = "a discord bot"
 rootProject.version = "1.5.0"
 
 dependencies {
+    implementation("ch.qos.logback:logback-classic:1.5.6")
     implementation(libs.bundles.database)
     implementation(libs.bundles.discord) {
         exclude(module = "opus-java")

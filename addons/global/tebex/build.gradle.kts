@@ -13,6 +13,6 @@ dependencies {
 
 tasks {
     shadowJar {
-        destinationDirectory.set(rootDir.resolve("beidou").resolve("addons"))
+        destinationDirectory.set(rootDir.resolve("beidou").resolve("extensions"))
     }
 }

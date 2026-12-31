@@ -11,6 +11,7 @@ import com.ryderbelserion.fusion.files.FileManager;
 import com.ryderbelserion.fusion.files.enums.FileAction;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.scribe.objects.ScribeLogger;
+import com.ryderbelserion.scribe.objects.other.Pen;
 import com.ryderbelserion.tinker.addons.ExtensionManager;
 import net.dv8tion.jda.api.entities.Guild;
 import org.jspecify.annotations.NonNull;
@@ -39,7 +40,7 @@ public class BeidouGuild {
     public BeidouGuild(@NonNull final Beidou instance, @NonNull final Path directory, @NonNull final Guild guild) {
         this.directory = directory;
 
-        this.extensionManager = new ExtensionManager(this.directory.resolve("addons"), guild.getName(), "Guild thread");
+        this.extensionManager = new ExtensionManager(this.directory, guild.getName(), "Guild thread", Pen.of());
 
         this.id = guild.getId();
 

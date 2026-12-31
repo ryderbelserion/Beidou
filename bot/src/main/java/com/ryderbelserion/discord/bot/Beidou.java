@@ -26,8 +26,8 @@ import com.ryderbelserion.discord.bot.guilds.features.threads.ThreadListener;
 import com.ryderbelserion.fusion.files.enums.FileType;
 import com.ryderbelserion.fusion.impl.FusionConfig;
 import com.ryderbelserion.fusion.impl.keys.RootKeys;
-import com.ryderbelserion.scribe.Scribe;
 import com.ryderbelserion.scribe.objects.ScribeLogger;
+import com.ryderbelserion.scribe.objects.other.Pen;
 import com.ryderbelserion.tinker.addons.ExtensionManager;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.entities.Activity;
@@ -55,7 +55,6 @@ public class Beidou extends DiscordPlugin {
 
     private final ExtensionManager extensionManager;
     private final ScribeLogger logger;
-    private final Scribe scribe;
 
     private Environment environment;
 
@@ -93,10 +92,9 @@ public class Beidou extends DiscordPlugin {
             envOption.getValue(option).ifPresentOrElse(env -> environment = env, () -> environment = Environment.RELEASE);
         }));
 
-        this.scribe = new Scribe("beidou", "Bot thread", getDirectory().resolve("logs").resolve("latest.log"));
-        this.logger = this.scribe.get();
+        this.extensionManager = new ExtensionManager(getDirectory(), "beidou", "Addon thread", Pen.of());
+        this.logger = this.extensionManager.getScribe().get();
 
-        this.extensionManager = new ExtensionManager(getDirectory().resolve("addons"), "beidou", "Addon thread");
         this.commandHandler = new CommandHandler(this.logger);
         this.embedManager = new EmbedManager();
 
@@ -128,9 +126,9 @@ public class Beidou extends DiscordPlugin {
 
         try {
             if (!Files.exists(directory)) {
-                Files.createDirectory(directory);
+                Files.createDirectories(directory);
 
-                this.scribe.get().warn("The guild folder for {0} ({1}) was created.", guildName, guildId);
+                this.logger.warn("The guild folder for {0} ({1}) was created.", guildName, guildId);
             }
         } catch (final IOException exception) {
             exception.printStackTrace();
@@ -244,6 +242,8 @@ public class Beidou extends DiscordPlugin {
 
     @Override
     public void onStop(@NonNull final JDA jda) {
+        this.logger.close();
+
         this.logger.info("{0} is offline!", jda.getSelfUser().getName());
     }
 
