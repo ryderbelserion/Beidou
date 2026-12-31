@@ -66,7 +66,7 @@ public abstract class DiscordPlugin {
     }
 
     public @NonNull final Path getAddonDirectory() {
-        return getDirectory().resolve("addons");
+        return getDirectory().resolve("extensions");
     }
 
     public @NonNull final Path getCacheDirectory() {
@@ -146,8 +146,6 @@ public abstract class DiscordPlugin {
         }
 
         this.fileManager = new FileManager(directory);
-
-        //Logger.info("All ready to go!");
 
         this.isActive = true;
     }

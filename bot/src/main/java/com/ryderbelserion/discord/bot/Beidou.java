@@ -285,6 +285,8 @@ public class Beidou extends DiscordPlugin {
 
             System.exit(1);
         }
+
+        this.logger.info("All ready to go!");
     }
 
     public boolean isWhitelisted(@NonNull final String guildId) {

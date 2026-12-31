@@ -134,11 +134,11 @@ public class BeidouGuild {
             }
         });
 
-        final Path addons = this.directory.resolve("addons");
+        final Path addons = this.directory.resolve("extensions");
 
         try {
             if (!Files.exists(addons)) {
-                Files.createDirectory(addons);
+                Files.createDirectories(addons);
             }
         } catch (final IOException exception) {
             exception.printStackTrace();
